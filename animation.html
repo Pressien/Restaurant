@@ -1,0 +1,559 @@
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>la crème— Restaurant Frontend</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --cream: #fff8e7;
+      --yolk: #F4B400;
+      --orange: #F28E2B;
+      --brown: #4b2e2b;
+      --card-shadow: 0 8px 20px rgba(75,46,43,0.07);
+    }
+    html,body { height:100%; }
+    body{
+      background: var(--cream);
+      font-family: "Open Sans", sans-serif;
+      color: var(--brown);
+      margin:0;
+    }
+
+    /* NAV */
+    .navbar{
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .nav-link { color: var(--brown) !important; }
+    .brand {
+      font-family: "Playfair Display", serif;
+      font-weight:700;
+      text-transform: lowercase;
+      color: var(--brown);
+      letter-spacing: 1px;
+      font-size:1.4rem;
+    }
+
+    /* HERO */
+    .hero {
+      height: 88vh;
+      min-height:560px;
+      position:relative;
+      overflow:hidden;
+      display: flex;
+      align-items:center;
+      padding: 2.5rem 1rem;
+      background-image: linear-gradient( to bottom right, rgba(255,250,240,0.9), rgba(255,241,225,0.9) );
+    }
+    .hero .hero-left{
+      max-width: 54%;
+      z-index:2;
+    }
+    .hero h1{
+      font-family:"Playfair Display";
+      font-size:3.2rem;
+      margin-bottom:0.4rem;
+      color: var(--brown);
+    }
+    .hero p.lead{
+      color: #6a4f4d;
+      font-size:1.05rem;
+    }
+    .btn-yolk{
+      background: linear-gradient(90deg,var(--yolk),var(--orange));
+      color: #3a241f;
+      border: none;
+      font-weight:600;
+    }
+
+    /* Burger image sliding to the right */
+    .burger-img {
+      width: 460px; /* Increased width */
+      position: absolute;
+      left: -620px;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0;
+      transition: left 1.4s cubic-bezier(.2,.9,.3,1), opacity 0.9s ease;
+      z-index:3;
+      filter: drop-shadow(0 18px 30px rgba(75,46,43,0.12));
+      border-radius: 18px;
+    }
+    .burger-animate {
+      left: 60%; /* Adjusted position for the larger image */
+      opacity: 1;
+      animation: bounce 0.65s ease-out 1.45s;
+    }
+    /* small 3D tilt on hover for interactivity */
+    .burger-img:hover { transform: translateY(-50%) perspective(600px) rotateX(3deg) scale(1.01); transition: transform .25s ease; }
+
+    @keyframes bounce {
+      0%   { transform: translateY(-50%); }
+      30%  { transform: translateY(calc(-50% - 26px)); }
+      50%  { transform: translateY(-50%); }
+      70%  { transform: translateY(calc(-50% - 12px)); }
+      100% { transform: translateY(-50%); }
+    }
+
+    /* Sections */
+    section { padding: 80px 0; }
+    .container .section-title{
+      font-family:"Playfair Display";
+      font-size:1.8rem;
+      margin-bottom:1rem;
+      color: var(--brown);
+    }
+
+    /* MENU cards */
+    .menu-card {
+      border: none;
+      border-radius: 12px;
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+    .menu-card:hover { transform: translateY(-8px); box-shadow: 0 18px 40px rgba(75,46,43,0.12); }
+    .menu-img { height: 200px; object-fit: cover; }
+    
+    /* New menu style */
+    .menu-item {
+      padding: 1rem 0;
+      border-bottom: 1px dashed rgba(75,46,43,0.2);
+    }
+    .menu-item:last-of-type {
+      border-bottom: none;
+    }
+    .menu-item h6 {
+      font-family: "Playfair Display", serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+    .menu-item p {
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+    .menu-item .price {
+      font-weight: 600;
+      color: var(--yolk);
+      font-size: 1.1rem;
+    }
+
+
+    /* Service cards */
+    .service-card {
+      border-radius: 12px;
+      padding:1.4rem;
+      box-shadow: var(--card-shadow);
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,250,242,0.95));
+      height:100%;
+    }
+
+    /* Forms */
+    .form-card {
+      border-radius:12px;
+      padding:1.4rem;
+      box-shadow: var(--card-shadow);
+      background: #fff;
+    }
+
+    /* Footer */
+    footer { padding:30px 0; text-align:center; color:#6b4f4f; font-size:0.95rem; }
+
+    /* Responsive tweaks */
+    @media(max-width:991px){
+      .hero .hero-left{ max-width:100%; text-align:center; }
+      .burger-img { width: 320px; left:-420px; }
+      .burger-animate { left: 54%; }
+    }
+    @media(max-width:576px){
+      .hero { padding-top:1.5rem; padding-bottom:3rem; min-height:520px; }
+      .hero h1{ font-size:2.2rem; }
+      .burger-img { display:block; width: 60vw; left:-360px; }
+      .burger-animate { left: 48%; }
+      .menu-img { height:160px; }
+    }
+
+  </style>
+</head>
+<body>
+  <header>&nbsp;</header>
+
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand brand" href="#">La Crème</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#menu">menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services">services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#feedback">feedback</a></li>
+          <li class="nav-item"><a class="nav-link" href="#reservation">reservation</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7 hero-left">
+          <h1>warm mornings & fluffy pancakes</h1>
+          <p class="lead">A tiny corner of sunshine with seasonal breakfasts, freshly brewed coffee, and cozy vibes. Join us for a slow, delicious morning.</p>
+          <div class="mt-4">
+            <a href="#menu" class="btn btn-yolk btn-lg me-2">explore menu</a>
+            <a href="#reservation" class="btn btn-outline-secondary btn-lg">reserve a table</a>
+          </div>
+        </div>
+        </div>
+    </div>
+
+    <img class="burger-img" id="heroBurger" src="https://i.pinimg.com/736x/22/08/27/220827b612cc744e684b6abd0a83938d.jpg" alt="Burger">
+
+  </header>
+
+  <section id="menu">
+    <div class="container">
+      <div class="text-center mb-5">
+        <div class="section-title">our menu</div>
+        <p class="text-muted">Classic breakfast &amp; brunch favourite,&nbsp; categorised for easy Browse.</p>
+      </div>
+
+      <h5 class="mb-3">Breakfast & Brunch Highlights</h5>
+      <div class="row g-4 mb-5">
+        <div class="col-md-4">
+          <div class="card menu-card">
+            <img src="https://i.pinimg.com/1200x/65/bc/fc/65bcfcae960deb96ee9d561ff0103eba.jpg" class="card-img-top menu-img" alt="pancakes">
+            <div class="card-body">
+              <h5 class="card-title">buttermilk pancakes</h5>
+              <p class="card-text text-muted small">Fluffy stacks, warm maple syrup or cream, seasonal berries , and a dusting of powdered sugar, with creamy vanilla icecream on top.&nbsp; &nbsp; &nbsp;</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <strong class="text-dark">₹230</strong>
+                <button class="btn btn-sm btn-yolk">order</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card menu-card">
+            <img src="https://i.pinimg.com/1200x/56/b7/c7/56b7c75b01851889395ca1a3505c892e.jpg" class="card-img-top menu-img" alt="waffles">
+            <div class="card-body">
+              <h5 class="card-title">lobster egg benedict</h5>
+              <p class="card-text text-muted small">Buttery lobster and perfectly poached eggs served on crisp, golden toast, topped with creamy hollandaise for a decadent brunch treat.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <strong class="text-dark">₹260</strong>
+                <button class="btn btn-sm btn-yolk">order</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card menu-card">
+            <img src="https://i.pinimg.com/736x/e5/16/24/e51624b630963531bf9346d6f53bb0e7.jpg" class="card-img-top menu-img" alt="eggs">
+            <div class="card-body">
+              <h5 class="card-title">Strawberry Crème Crêpe</h5>
+              <p class="card-text text-muted small">Delicate crêpes filled with luscious strawberry cream and fresh berries, folded to perfection for a sweet, dreamy indulgence.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <strong class="text-dark">₹240</strong>
+                <button class="btn btn-sm btn-yolk">order</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-5">
+        <div class="col-lg-6">
+          <h6 class="mb-3 text-uppercase">Les Entrées (Appetizers)</h6>
+          <div class="menu-item">
+            <div class="d-flex justify-content-between align-items-center">
+              <h6>Brûlée-Style Toast</h6>
+              <span class="price">₹230</span>
+            </div>
+            <p class="text-muted small">Golden brûlée-style toast with a caramelized sugar crust, topped with fresh strawberries and a touch of cream for a perfect balance of sweet and crisp.</p>
+          </div>
+          <div class="menu-item">
+            <div class="d-flex justify-content-between align-items-center">
+              <h6>Avocado Toast</h6>
+              <span class="price">₹210</span>
+            </div>
+            <p class="text-muted small">Creamy smashed avocado on toasted bread, crowned with a perfectly poached egg and a sprinkle of sea salt for a wholesome, flavorful start.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <h6 class="mb-3 text-uppercase">Les Plats Principaux (Main Courses)</h6>
+          <div class="menu-item">
+            <div class="d-flex justify-content-between align-items-center">
+              <h6>Classic Eggs Benedict</h6>
+              <span class="price">₹280</span>
+            </div>
+            <p class="text-muted small">Two poached eggs, Canadian bacon, and rich hollandaise on a toasted English muffin.</p>
+          </div>
+          <div class="menu-item">
+            <div class="d-flex justify-content-between align-items-center">
+              <h6>Farmer's Omelette</h6>
+              <span class="price">₹250</span>
+            </div>
+            <p class="text-muted small">Fluffy three-egg omelette filled with sauteed mushrooms, spinach, roasted red peppers, and aged cheddar cheese.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-5 mt-4">
+        <div class="col-lg-6">
+          <h6 class="mb-3 text-uppercase">Les Desserts (Desserts)</h6>
+          <div class="menu-item">
+            <div class="d-flex justify-content-between align-items-center">
+              <h6>Soufflé Pancakes</h6>
+              <span class="price">₹280</span>
+            </div>
+            <p class="text-muted small">Fluffy golden soufflé pancakes topped with creamy raspberry ice cream, fresh raspberries, and a dusting of powdered sugar for a perfect balance of sweet and tart.</p>
+          </div>
+          <div class="menu-item">
+            <div class="d-flex justify-content-between align-items-center">
+              <h6>Seasonal Fruit Bowl</h6>
+              <span class="price">₹180</span>
+            </div>
+            <p class="text-muted small">A refreshing mix of the freshest seasonal fruits, including melon, berries, and citrus, served with a honey-lime drizzle.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="text-center mb-4">
+        <div class="section-title">services</div>
+        <p class="text-muted">We make mornings easy ...&nbsp; reservations, delivery and cozy private events.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="service-card">
+            <h5>reservations</h5>
+            <p class="small text-muted">Book a table for a quiet breakfast or a brunch meetup. Use our reservation form below for quick bookings.</p>
+            <p class="small"><strong>Walk-ins</strong> welcome. Weekend slots fill up quickly.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="service-card">
+            <h5>delivery</h5>
+            <p class="small text-muted">We deliver selected items within a 5 km radius. Packaging keeps pancakes warm & syrup intact.</p>
+            <p class="small"><strong>Order online</strong> or call us at <em>+91 80806598&nbsp; &nbsp;</em>.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="service-card">
+            <h5>private events</h5>
+            <p class="small text-muted">Birthday brunches, baby showers, and work breakfasts&nbsp; we curate menus &amp; decor.</p>
+            <p class="small"><strong>Contact</strong> for menus & pricing.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="feedback" style="background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,250,242,0.7));">
+    <div class="container">
+      <div class="text-center mb-4">
+        <div class="section-title">feedback</div>
+        <p class="text-muted">We’d love to hear about your visit,&nbsp; the good, the honest, and the tiny suggestions matter to us.</p>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="form-card">
+            <form id="feedbackForm" onsubmit="return handleFeedback(event)">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">name</label>
+                  <input type="text" class="form-control" id="fbName" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">email</label>
+                  <input type="email" class="form-control" id="fbEmail" required>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">message</label>
+                  <textarea class="form-control" id="fbMessage" rows="4" required></textarea>
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label">rating</label>
+                  <div>
+                    <div class="btn-group" role="group" aria-label="rating">
+                      <input type="radio" class="btn-check" name="rating" id="r1" value="1" checked>
+                      <label class="btn btn-outline-secondary" for="r1">1★</label>
+
+                      <input type="radio" class="btn-check" name="rating" id="r2" value="2">
+                      <label class="btn btn-outline-secondary" for="r2">2★</label>
+
+                      <input type="radio" class="btn-check" name="rating" id="r3" value="3">
+                      <label class="btn btn-outline-secondary" for="r3">3★</label>
+
+                      <input type="radio" class="btn-check" name="rating" id="r4" value="4">
+                      <label class="btn btn-outline-secondary" for="r4">4★</label>
+
+                      <input type="radio" class="btn-check" name="rating" id="r5" value="5">
+                      <label class="btn btn-outline-secondary" for="r5">5★</label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12 text-end">
+                  <button class="btn btn-yolk" type="submit">submit feedback</button>
+                </div>
+              </div>
+            </form>
+
+            <div id="fbMsg" class="mt-3" style="display:none;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reservation">
+    <div class="container">
+      <div class="text-center mb-4">
+        <div class="section-title">reservation</div>
+        <p class="text-muted">Reserve your morning table pick date,time and number of guests joining.&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</p>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="form-card">
+            <form id="reserveForm" onsubmit="return handleReserve(event)">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">full name</label>
+                  <input type="text" class="form-control" id="resName" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">contact email</label>
+                  <input type="email" class="form-control" id="resEmail" required>
+                </div>
+
+                <div class="col-md-4">
+                  <label class="form-label">date</label>
+                  <input type="date" class="form-control" id="resDate" required>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">time</label>
+                  <input type="time" class="form-control" id="resTime" required>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">guests</label>
+                  <input type="number" class="form-control" id="resGuests" min="1" max="20" value="2" required>
+                </div>
+
+                <div class="col-12 text-end">
+                  <button class="btn btn-yolk" type="submit">book table</button>
+                </div>
+              </div>
+            </form>
+
+            <div id="resMsg" class="mt-3" style="display:none;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <small>© <strong>la crème&nbsp;</strong> · warm mornings & fluffy pancakes · 2025</small>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Smooth scroll for nav links
+    document.querySelectorAll('a.nav-link[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+
+    // Trigger slide animation after DOM loads
+    document.addEventListener('DOMContentLoaded', () => {
+      const burger = document.getElementById('heroBurger');
+
+      // ensure image is loaded to avoid jump
+      if (burger.complete) {
+        setTimeout(()=> burger.classList.add('burger-animate'), 500);
+      } else {
+        burger.addEventListener('load', ()=> setTimeout(()=> burger.classList.add('burger-animate'), 500));
+      }
+    });
+
+    // Feedback handler 
+    function handleFeedback(e){
+      e.preventDefault();
+      const name = document.getElementById('fbName').value.trim();
+      const email = document.getElementById('fbEmail').value.trim();
+      const msg = document.getElementById('fbMessage').value.trim();
+      const rating = document.querySelector('input[name="rating"]:checked').value;
+
+      const fbMsg = document.getElementById('fbMsg');
+      fbMsg.style.display = 'block';
+      fbMsg.innerHTML = `<div class="alert alert-success">Thanks <strong>${escapeHtml(name)}</strong>! We got your feedback (rating <strong>${rating}★</strong>). We'll reach out at <em>${escapeHtml(email)}</em> if needed.</div>`;
+      document.getElementById('feedbackForm').reset();
+      return false;
+    }
+
+    // Reservation handler 
+    function handleReserve(e){
+      e.preventDefault();
+      const name = document.getElementById('resName').value.trim();
+      const email = document.getElementById('resEmail').value.trim();
+      const date = document.getElementById('resDate').value;
+      const time = document.getElementById('resTime').value;
+      const guests = document.getElementById('resGuests').value;
+
+      // Basic validation: date not in the past
+      const picked = new Date(date + 'T' + time);
+      const now = new Date();
+      if (picked < now) {
+        showResMsg('Please pick a future date/time.', 'danger');
+        return false;
+      }
+
+      showResMsg(`Thanks <strong>${escapeHtml(name)}</strong> — your table for <strong>${guests}</strong> on <strong>${date}</strong> at <strong>${time}</strong> is (tentatively) reserved. A confirmation will be sent to <em>${escapeHtml(email)}</em>.`, 'success');
+      document.getElementById('reserveForm').reset();
+      return false;
+    }
+
+    function showResMsg(html, type='success'){
+      const el = document.getElementById('resMsg');
+      el.style.display = 'block';
+      el.innerHTML = `<div class="alert alert-${type}">${html}</div>`;
+    }
+
+    
+    function escapeHtml(s){
+      return s.replace(/[&<>"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; });
+    }
+  </script>
+</body>
+</html>
+```
